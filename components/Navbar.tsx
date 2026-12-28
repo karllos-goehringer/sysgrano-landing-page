@@ -1,120 +1,100 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { Botao, CONTAINER, Logo } from "./ui";
 
-type NavIconName = "home" | "resources" | "about" | "partners" | "download" | "manual";
-
-const navIcons: Record<NavIconName, ReactNode> = {
-  home: <><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9" /><path d="M9 20v-6h6v6" /></>,
-  resources: <><path d="M4 19V5" /><path d="M4 19h16" /><path d="m7 14 4-4 3 3 5-6" /></>,
-  about: <><path d="M12 3 14.8 9.2 21 12l-6.2 2.8L12 21l-2.8-6.2L3 12l6.2-2.8L12 3Z" /></>,
-  partners: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></>,
-  download: <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></>,
-  manual: <><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></>,
-};
-
-function NavIcon({ name }: { name: NavIconName }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-4 w-4 shrink-0"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {navIcons[name]}
-    </svg>
-  );
-}
+const links = [
+  { nome: "Início", href: "#hero" },
+  { nome: "Recursos", href: "#recursos" },
+  { nome: "Por que a Sysgrano?", href: "#porque" },
+  { nome: "Parcerias", href: "#parcerias" },
+  { nome: "Download", href: "#download" },
+];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [aberto, setAberto] = useState(false);
+  const fechar = () => setAberto(false);
 
-  const navLinks = [
-    { name: "Início", href: "#hero", icon: "home" },
-    { name: "Principais Recursos", href: "#recursos", icon: "resources" },
-    { name: "Porquê a Sysgrano?", href: "#porque", icon: "about" },
-    { name: "Parcerias", href: "#parcerias", icon: "partners" },
-    { name: "Download", href: "#download", icon: "download" },
-    { name: "Manual de Uso", href: "#manual", icon: "manual" },
-  ] as const;
+  const acoes = (
+    <>
+      <Botao href="#download" pequeno onClick={fechar}>
+        Baixar o app
+      </Botao>
+      <Botao href="#manual" variante="claro" pequeno onClick={fechar}>
+        Manual de uso
+      </Botao>
+    </>
+  );
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#89a87c] shadow-md transition-all">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand Logo */}
-        <Link href="#hero" className="flex items-center gap-2 group">
-          <Image
-            src="/assets/logo_sem_nome_4x4.png"
-            alt="Logo do Sysgrano"
-            width={40}
-            height={40}
-            className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
-            priority
-          />
-          <span className="text-3xl font-extrabold tracking-tight">
-            <span className="text-[#36471F]">Sys</span>
-            <span className="text-[#562E15]">grano</span>
-          </span>
-        </Link>
+    <header className="sticky top-0 z-50 bg-white shadow-header">
+      <div
+        className={`${CONTAINER} flex h-[70px] items-center justify-between gap-4`}
+      >
+        <a href="#hero" aria-label="Sysgrano, voltar ao início">
+          <Logo />
+        </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center space-x-1 xl:space-x-3">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-2 text-sm font-medium text-[#3E3B37] hover:text-[#36471F] hover:underline underline-offset-4 transition-all duration-200 xl:px-2.5 xl:text-[15px]"
-            >
-              <NavIcon name={link.icon} />
-              {link.name}
-            </Link>
-          ))}
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex gap-5 xl:gap-7">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="whitespace-nowrap text-[15px] leading-[22px] underline-offset-4 hover:text-verde hover:underline"
+                >
+                  {link.nome}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        {/* Mobile menu button */}
-        <div className="lg:hidden flex items-center">
-          <button
-            type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            className="p-2 rounded-lg text-[#3E3B37] hover:text-[#36471F] hover:bg-black/5 focus:outline-none transition-colors"
-            aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={isOpen}
+        <div className="hidden gap-3 whitespace-nowrap lg:flex">{acoes}</div>
+
+        <button
+          type="button"
+          onClick={() => setAberto(!aberto)}
+          className="-mr-2 cursor-pointer rounded-lg p-2 text-cafe hover:bg-creme lg:hidden"
+          aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={aberto}
+          aria-controls="menu-celular"
+        >
+          <svg
+            aria-hidden="true"
+            className="h-7 w-7"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
           >
-            {isOpen ? (
-              <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </button>
-        </div>
+            <path d={aberto ? "M6 18 18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+          </svg>
+        </button>
       </div>
 
-      {/* Mobile menu dropdown */}
-      {isOpen && (
-        <div className="lg:hidden bg-[#89a87c] border-t border-black/10 px-4 pt-2 pb-6 space-y-1 shadow-lg animate-in slide-in-from-top-2">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              className="flex items-center gap-3 rounded-md px-3 py-2.5 text-base font-medium text-[#3E3B37] hover:bg-black/5 hover:text-[#36471F]"
-            >
-              <NavIcon name={link.icon} />
-              {link.name}
-            </Link>
-          ))}
-        </div>
+      {aberto && (
+        <nav
+          id="menu-celular"
+          aria-label="Principal"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-70px)] overflow-y-auto border-t border-creme bg-white px-6 pb-6 pt-2 shadow-header lg:hidden"
+        >
+          <ul>
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={fechar}
+                  className="block py-3 text-base leading-6 hover:text-verde"
+                >
+                  {link.nome}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 flex flex-col gap-3">{acoes}</div>
+        </nav>
       )}
     </header>
   );

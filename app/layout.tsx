@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
-import { Poppins, Roboto } from "next/font/google";
+import { Roboto } from "next/font/google";
 import "./globals.css";
 
-const poppins = Poppins({
-  weight: ["400", "500", "600", "700", "800"],
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  display: "swap",
-});
-
 const roboto = Roboto({
-  weight: ["400", "500", "700", "900"],
   subsets: ["latin"],
   variable: "--font-roboto",
   display: "swap",
@@ -21,7 +13,7 @@ export const metadata: Metadata = {
   description:
     "Sysgrano: o app que ajuda o cafeicultor a gerenciar lavoura, safra e produtividade na palma da mão.",
   icons: {
-    icon: "/assets/logo_sem_nome_4x4.png",
+    icon: "/assets/logos/sysgrano-simbolo.png",
   },
 };
 
@@ -31,10 +23,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={`${poppins.variable} ${roboto.variable}`}>
-      <body className="min-h-screen flex flex-col antialiased font-sans">
-        {children}
-      </body>
+    <html
+      lang="pt-BR"
+      className={roboto.variable}
+      data-scroll-behavior="smooth"
+    >
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

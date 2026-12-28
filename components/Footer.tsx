@@ -1,121 +1,89 @@
-import Image from "next/image";
-import Link from "next/link";
+import type { ReactNode } from "react";
+import Icone from "./Icone";
+import { CONTAINER, EMAIL_CONTATO, Logo, Lojas } from "./ui";
+
+function Coluna({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return (
+    <div>
+      <h2 className="text-lg font-bold leading-7 text-white">{titulo}</h2>
+      <div aria-hidden="true" className="mb-3.5 mt-2 h-[3px] w-8 bg-caramelo" />
+      <ul className="flex flex-col gap-3.5">{children}</ul>
+    </div>
+  );
+}
+
+function LinkRodape({ href, children }: { href: string; children: ReactNode }) {
+  const externo = href.startsWith("http");
+  return (
+    <li>
+      <a
+        href={href}
+        target={externo ? "_blank" : undefined}
+        rel={externo ? "noopener noreferrer" : undefined}
+        className="inline-flex gap-2.5 text-base leading-[26px] underline-offset-4 hover:text-white hover:underline"
+      >
+        {children}
+      </a>
+    </li>
+  );
+}
 
 export default function Footer() {
   return (
-    <footer className="bg-[#3E3B37] text-[#E1D3C1] pt-16 sm:pt-20">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-14 border-b border-[#E1D3C1]/20">
-          {/* Brand */}
-          <div className="lg:col-span-2 max-w-sm">
-            <Link href="#hero" className="inline-flex items-center gap-2 group mb-4">
-              <Image
-                src="/assets/logo_sem_nome_4x4.png"
-                alt="Logo do Sysgrano"
-                width={48}
-                height={48}
-                className="h-12 w-auto object-contain transition-transform group-hover:scale-105"
-              />
-              <span className="text-3xl font-normal tracking-tight">
-                <span className="text-[#7D9773]">Sys</span>
-                <strong className="font-extrabold text-[#C8A078]">grano</strong>
-              </span>
-            </Link>
-            <p className="text-sm sm:text-base text-[#E1D3C1]/80 leading-relaxed">
-              Tecnologia simples feita para levar mais controle e rentabilidade ao cafeicultor.
+    <footer className="bg-grafite text-areia">
+      <div
+        aria-hidden="true"
+        className="h-1 bg-linear-to-r/srgb from-verde to-caramelo"
+      />
+      <div className={`${CONTAINER} flex flex-col gap-12 pb-8 pt-12 lg:pt-16`}>
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex max-w-[480px] flex-col items-start gap-4">
+            <a
+              href="#hero"
+              aria-label="Sysgrano, voltar ao início"
+              className="flex rounded-xl bg-creme px-5 py-2.5"
+            >
+              <Logo tamanho={44} />
+            </a>
+            <p className="text-base leading-[26px]">
+              Tecnologia simples feita para levar mais controle e rentabilidade
+              ao cafeicultor.
             </p>
           </div>
-
-          {/* Navigation */}
-          <div>
-            <h3 className="text-base font-semibold text-white tracking-wider mb-4">
-              Navegação
-            </h3>
-            <ul className="space-y-2.5 text-sm sm:text-base">
-              <li>
-                <Link href="#hero" className="text-[#E1D3C1]/85 hover:text-white hover:underline transition-colors">
-                  Início
-                </Link>
-              </li>
-              <li>
-                <Link href="#recursos" className="text-[#E1D3C1]/85 hover:text-white hover:underline transition-colors">
-                  Recursos do app
-                </Link>
-              </li>
-              <li>
-                <Link href="#porque" className="text-[#E1D3C1]/85 hover:text-white hover:underline transition-colors">
-                  Por que usar o Sysgrano?
-                </Link>
-              </li>
-              <li>
-                <Link href="#parcerias" className="text-[#E1D3C1]/85 hover:text-white hover:underline transition-colors">
-                  Parcerias
-                </Link>
-              </li>
-              <li>
-                <Link href="#download" className="text-[#E1D3C1]/85 hover:text-white hover:underline transition-colors">
-                  Download
-                </Link>
-              </li>
-              <li>
-                <Link href="#manual" className="text-[#E1D3C1]/85 hover:text-white hover:underline transition-colors">
-                  Manual de instruções
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="text-base font-semibold text-white tracking-wider mb-4">
-              Contato
-            </h3>
-            <a
-              href="mailto:contato@sysgrano.app"
-              className="text-[#E1D3C1]/85 hover:text-white hover:underline transition-colors"
-            >
-              contato@sysgrano.app
-            </a>
-          </div>
-
-          {/* Social */}
-          <div>
-            <h3 className="text-base font-semibold text-white tracking-wider mb-4">
-              Redes sociais
-            </h3>
-            <ul>
-              <li>
-                <a
-                  href="https://www.instagram.com/sysgrano/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[#E1D3C1]/85 hover:text-white hover:underline transition-colors"
-                  aria-label="Instagram da Sysgrano"
-                >
-                  <span>Instagram</span>
-                  <Image
-                    src="/assets/icon/logo-instagram.svg"
-                    alt="Logo do Instagram"
-                    width={20}
-                    height={20}
-                    className="h-5 w-5 brightness-0 invert"
-                  />
-                </a>
-              </li>
-            </ul>
-          </div>
+          <Lojas />
         </div>
 
-        {/* Footer Bottom */}
-        <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#E1D3C1]/70">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16">
+          <Coluna titulo="Navegação">
+            <LinkRodape href="#hero">Início</LinkRodape>
+            <LinkRodape href="#recursos">Recursos do app</LinkRodape>
+            <LinkRodape href="#porque">Por que usar a Sysgrano?</LinkRodape>
+          </Coluna>
+          <Coluna titulo="Aplicativo">
+            <LinkRodape href="#parcerias">Parcerias</LinkRodape>
+            <LinkRodape href="#download">Download</LinkRodape>
+            <LinkRodape href="#manual">Manual de instruções</LinkRodape>
+          </Coluna>
+          <Coluna titulo="Contato">
+            <LinkRodape href={EMAIL_CONTATO}>contato@sysgrano.app</LinkRodape>
+          </Coluna>
+          <Coluna titulo="Redes sociais">
+            <LinkRodape href="https://www.instagram.com/sysgrano/">
+              <Icone nome="instagram" className="mt-px" />
+              Instagram
+            </LinkRodape>
+          </Coluna>
+        </div>
+
+        <div className="flex flex-col gap-4 border-t border-secundario pt-6 text-sm leading-[22px] sm:flex-row sm:justify-between">
           <p>© 2026 Sysgrano. Todos os direitos reservados.</p>
-          <div className="flex items-center gap-6">
-            <Link href="#" className="hover:text-white hover:underline transition-colors">
+          <div className="flex flex-wrap gap-x-8 gap-y-2">
+            <a href="#" className="hover:text-white hover:underline">
               Termos de uso
-            </Link>
-            <Link href="#" className="hover:text-white hover:underline transition-colors">
+            </a>
+            <a href="#" className="hover:text-white hover:underline">
               Política de privacidade
-            </Link>
+            </a>
           </div>
         </div>
       </div>
